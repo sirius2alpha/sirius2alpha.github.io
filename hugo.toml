@@ -10,6 +10,7 @@ enableRobotsTXT = true # 是否启用robots.txt文件
 buildDrafts = false    # 是否构建草稿状态的文章
 buildFuture = false    # 是否构建未来发布的文章
 buildExpired = false   # 是否构建已过期的文章
+ignoreFiles = ['(?i)CLAUDE\.md$', '/5-MOC/', '/templates/']
 # googleAnalytics = "UA-123-45"           # Google Analytics跟踪ID（此行已注释）
 pygmentsUseClasses = true # 是否使用Pygments进行代码高亮
 
@@ -48,11 +49,15 @@ tocopen = true                                                    # 目录是否
 # 静态资源配置
 [params.assets]
 favicon = "/images/icon.png" # 网站图标链接
+favicon16x16 = "/images/icon.png"
+favicon32x32 = "/images/icon.png"
+apple_touch_icon = "/images/icon.png"
+safari_pinned_tab = "/images/icon.png"
 
 # 标签配置
 [params.label]
 text = "Home"                  # 标签文本
-icon = "/apple-touch-icon.png" # 标签图标路径
+icon = "/images/icon.png" # 标签图标路径
 iconHeight = 35                # 标签图标高度
 
 # 个人简介模式配置
@@ -79,10 +84,6 @@ url = "archives"
 [[params.socialIcons]]
 name = "github"
 url = "https://github.com/sirius2alpha"
-
-[[params.socialIcons]]
-name = "instagram"
-url = "https://www.instagram.com/siriustuyeahh/"
 
 [[params.socialIcons]]
 name = "email"
