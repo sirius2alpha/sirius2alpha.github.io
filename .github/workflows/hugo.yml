@@ -11,11 +11,24 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout blog repo
         uses: actions/checkout@v4
         with:
-          submodules: 'recursive'
-          ssh-key: ${{ secrets.NOTES_PRIVATE_SSH_KEY }} # 笔记 private repo 的私钥，存放于个人中心的密钥
+          submodules: false
+
+      - name: Checkout PaperMod theme submodule
+        run: git submodule update --init themes/PaperMod
+
+      - name: Checkout private Notes submodule
+        env:
+          NOTES_SSH_KEY: ${{ secrets.NOTES_PRIVATE_SSH_KEY }}
+        run: |
+          trap 'rm -f /tmp/notes_deploy_key /tmp/github_known_hosts' EXIT
+          install -m 600 /dev/null /tmp/notes_deploy_key
+          printf '%s\n' "$NOTES_SSH_KEY" > /tmp/notes_deploy_key
+          ssh-keyscan -t ed25519 github.com > /tmp/github_known_hosts
+          GIT_SSH_COMMAND="ssh -i /tmp/notes_deploy_key -o IdentitiesOnly=yes -o UserKnownHostsFile=/tmp/github_known_hosts -o StrictHostKeyChecking=yes" \
+            git submodule update --init content/posts/Notes
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v2
