@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Sirius&#39; Blog</title>
+    <link>https://sirius2alpha.github.io/</link>
+    <description>Recent content on Sirius&#39; Blog</description>
+    <image>
+      <title>Sirius&#39; Blog</title>
+      <url>https://sirius2alpha.github.io/%3Clink%20or%20path%20of%20image%20for%20opengraph,%20twitter-cards%3E</url>
+      <link>https://sirius2alpha.github.io/%3Clink%20or%20path%20of%20image%20for%20opengraph,%20twitter-cards%3E</link>
+    </image>
+    <generator>Hugo -- 0.127.0</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 26 Apr 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://sirius2alpha.github.io/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>本地 LLM 研究环境指南</title>
+      <link>https://sirius2alpha.github.io/posts/notes/2-areas/%E6%8A%80%E6%9C%AF%E6%A0%88/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%9C%AC%E5%9C%B0llm%E7%A0%94%E7%A9%B6%E7%8E%AF%E5%A2%83%E6%8C%87%E5%8D%97/</link>
+      <pubDate>Sun, 26 Apr 2026 00:00:00 +0000</pubDate>
+      <guid>https://sirius2alpha.github.io/posts/notes/2-areas/%E6%8A%80%E6%9C%AF%E6%A0%88/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%9C%AC%E5%9C%B0llm%E7%A0%94%E7%A9%B6%E7%8E%AF%E5%A2%83%E6%8C%87%E5%8D%97/</guid>
+      <description>环境：Mac mini M4 + 16GB，uv 管理 Python 包，VSCode 开发 外接盘：/Volumes/CyberDisk，大文件/模型/开发目录统一放这里
+1. 环境激活 venv 路径：~/model-research
+source ~/model-research/bin/activate VSCode 中：按 Cmd+Shift+P → Python: Select Interpreter → 选 ~/model-research/bin/python
+2. 工具链速查 包 用途 什么时候用 torch 张量运算 + MPS GPU 加速 所有操作的基础 transformers 加载 HuggingFace 模型，查看权重 入门第一步，理解模型结构 nnsight Hook 进 Transformer 前向传播，读/改激活值 Abliteration、激活干预 mlx-lm Apple M 系列最快推理框架 快速验证、跑 benchmark jupyter 交互式实验 一步一步看张量变化 bitsandbytes 4-bit/8-bit 量化加载 省显存，16GB 跑大模型必备 safetensors 安全加载权重文件 transformers 默认用它 accelerate 多设备自动分配 device_map=&amp;ldquo;auto&amp;rdquo; 时用到 3.</description>
+    </item>
+    <item>
+      <title>尝试在云服务器上部署 Flink 并提交计算任务</title>
+      <link>https://sirius2alpha.github.io/posts/notes/2-areas/%E5%B7%A5%E4%BD%9C/%E6%95%B0%E6%8D%AE%E5%BA%93%E5%BC%80%E5%8F%91/deploy-flink/</link>
+      <pubDate>Thu, 15 May 2025 00:00:00 +0000</pubDate>
+      <guid>https://sirius2alpha.github.io/posts/notes/2-areas/%E5%B7%A5%E4%BD%9C/%E6%95%B0%E6%8D%AE%E5%BA%93%E5%BC%80%E5%8F%91/deploy-flink/</guid>
+      <description>裸机 &amp;amp; K8S上部署flink，并提交计算任务</description>
+    </item>
+    <item>
+      <title>【go的源码阅读】context的实现：context.go</title>
+      <link>https://sirius2alpha.github.io/posts/notes/2-areas/%E6%8A%80%E6%9C%AF%E6%A0%88/go/go-context/</link>
+      <pubDate>Fri, 26 Jul 2024 00:00:00 +0000</pubDate>
+      <guid>https://sirius2alpha.github.io/posts/notes/2-areas/%E6%8A%80%E6%9C%AF%E6%A0%88/go/go-context/</guid>
+      <description>理解Context 这篇文章介绍的很清楚：深入理解Go Context
+这个比较详细，但是层次不好：理解GO CONTEXT机制
+关于context的使用场景 context的主要使用场景在于：一个任务在处理的过程中可能会启动很多个协程来进行处理。在这个过程中，如果上游的任务想要取消，下游的任务也应当一起取消。context的任务就来了。
+内容介绍 context包的内容可以概括为：1个接口，4个实现，6个方法
+接口 context.Context 一个接口是指：context.Context
+type Context interface { Deadline() (deadline time.Time, ok bool) Done() &amp;lt;-chan struct{} Err() error Value(key interface{}) interface{} } Deadline( ) Deadline会返回一个超时时间，Goroutine获得了超时时间后，例如可以对某些io操作设定超时时间。
+函数签名 Deadline() (deadline time.Time, ok bool)
+Deadline 返回的时间 deadline time.Time 代表这个ctx应该被取消的时间。返回的 ok 如果是 false 表示这个context没有设置deadline。连续调用 Deadline 会返回相同的结果。
+// Deadline returns the time when work done on behalf of this context // should be canceled. Deadline returns ok==false when no deadline is // set.</description>
+    </item>
+    <item>
+      <title>gRPC调用坎坷历程记录</title>
+      <link>https://sirius2alpha.github.io/posts/notes/4-archive/%E9%A1%B9%E7%9B%AE%E5%BD%92%E6%A1%A3/aorb/dev-aorb-grpc/</link>
+      <pubDate>Tue, 23 Jul 2024 00:00:00 +0000</pubDate>
+      <guid>https://sirius2alpha.github.io/posts/notes/4-archive/%E9%A1%B9%E7%9B%AE%E5%BD%92%E6%A1%A3/aorb/dev-aorb-grpc/</guid>
+      <description>protoc代码生成了哪些东西？RPC和RESTful有什么不同？</description>
+    </item>
+    <item>
+      <title>【go的源码阅读】channel的实现：chan.go</title>
+      <link>https://sirius2alpha.github.io/posts/notes/2-areas/%E6%8A%80%E6%9C%AF%E6%A0%88/go/go-channel/</link>
+      <pubDate>Fri, 10 May 2024 00:00:00 +0000</pubDate>
+      <guid>https://sirius2alpha.github.io/posts/notes/2-areas/%E6%8A%80%E6%9C%AF%E6%A0%88/go/go-channel/</guid>
+      <description>channel的简单使用 在Go语言中，通道（channel）是一种用于在goroutine之间进行通信和同步的机制。下面是一些简单的通道使用示例，以及它们对应的底层函数调用。
+package main import ( &amp;#34;fmt&amp;#34; &amp;#34;time&amp;#34; ) func main() { ch := make(chan int) // 创建通道 go func() { ch &amp;lt;- 42 // 发送数据到通道 }() go func() { value := &amp;lt;-ch // 从通道接收数据 fmt.Println(&amp;#34;Received:&amp;#34;, value) }() time.Sleep(1 * time.Second) // 等待goroutine完成 close(ch) // 关闭通道 } 底层函数调用 创建通道：
+ch := make(chan int) 底层调用：
+makechan(elemtype, size) 发送数据到通道：
+ch &amp;lt;- 42 底层调用：
+chansend(c *hchan, ep unsafe.Pointer, block bool, callerpc uintptr) bool 从通道接收数据：</description>
+    </item>
+    <item>
+      <title>Ubuntu服务器命令小记</title>
+      <link>https://sirius2alpha.github.io/posts/notes/3-resources/%E5%B7%A5%E5%85%B7%E9%85%8D%E7%BD%AE/ubuntu-commands/</link>
+      <pubDate>Wed, 20 Dec 2023 00:00:00 +0000</pubDate>
+      <guid>https://sirius2alpha.github.io/posts/notes/3-resources/%E5%B7%A5%E5%85%B7%E9%85%8D%E7%BD%AE/ubuntu-commands/</guid>
+      <description>记录ubuntu用作服务器时候的一些常用命令</description>
+    </item>
+    <item>
+      <title>内网穿透——frp和花生壳实现从外部网络访问家中主机</title>
+      <link>https://sirius2alpha.github.io/posts/notes/2-areas/%E6%8A%80%E6%9C%AF%E6%A0%88/%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%AE%89%E5%85%A8/net-frp/</link>
+      <pubDate>Wed, 20 Dec 2023 00:00:00 +0000</pubDate>
+      <guid>https://sirius2alpha.github.io/posts/notes/2-areas/%E6%8A%80%E6%9C%AF%E6%A0%88/%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%AE%89%E5%85%A8/net-frp/</guid>
+      <description>记录分别使用花生壳和frp实现内网穿透</description>
+    </item>
+    <item>
+      <title>k8s学习和实践:腾讯云轻量级服务器上搭建网站</title>
+      <link>https://sirius2alpha.github.io/posts/notes/4-archive/%E9%A1%B9%E7%9B%AE%E5%BD%92%E6%A1%A3/aorb/dev-k8s-webserver/</link>
+      <pubDate>Sun, 30 Oct 2022 00:00:00 +0000</pubDate>
+      <guid>https://sirius2alpha.github.io/posts/notes/4-archive/%E9%A1%B9%E7%9B%AE%E5%BD%92%E6%A1%A3/aorb/dev-k8s-webserver/</guid>
+      <description>这篇文章记录了阅读Kubernetes inAction的学习记录，以及使用k8s进行一些实战的过程</description>
+    </item>
+  </channel>
+</rss>
