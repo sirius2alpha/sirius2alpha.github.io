@@ -1,0 +1,12 @@
+{{- if eq .Kind "404" }}
+<script>
+  (function () {
+    var loc = window.location;
+    var match = loc.pathname.match(/^\/mindie-sd-site(?:\/(.*))?$/i);
+    if (match) {
+      var subpath = (match[1] || '').replace(/^\/+/, '');
+      loc.replace('https://mindie-sd.github.io/' + subpath + loc.search + loc.hash);
+    }
+  })();
+</script>
+{{- end }}
